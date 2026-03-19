@@ -1,0 +1,292 @@
+{
+  "sellerHome": {
+    "root": [
+      "text=/my\\s*alibaba/i",
+      "text=/seller\\s*central/i",
+      "text=/sell\\s*on\\s*alibaba/i",
+      "a:has-text(\"Seller Central\")",
+      "a:has-text(\"My Alibaba\")"
+    ],
+    "nav": {
+      "ordersLink": [
+        "a:has-text(\"Manage Orders\")",
+        "a:has-text(\"Orders\")",
+        "a:has-text(\"订单\")",
+        "a[href*=\"order\"]",
+        "a[href*=\"orders\"]"
+      ],
+      "productsLink": [
+        "a:has-text(\"Manage Products\")",
+        "a:has-text(\"Products\")",
+        "a:has-text(\"商品\")",
+        "a[href*=\"product\"]",
+        "a[href*=\"products\"]"
+      ],
+      "inventoryLink": [
+        "a:has-text(\"Inventory\")",
+        "a:has-text(\"Stock\")",
+        "a:has-text(\"库存\")",
+        "a[href*=\"inventory\"]",
+        "a[href*=\"stock\"]"
+      ],
+      "pricingLink": [
+        "a:has-text(\"Pricing\")",
+        "a:has-text(\"Price\")",
+        "a:has-text(\"价格\")",
+        "a[href*=\"price\"]",
+        "a[href*=\"pricing\"]"
+      ],
+      "campaignsLink": [
+        "a:has-text(\"Marketing\")",
+        "a:has-text(\"Campaign\")",
+        "a:has-text(\"活动\")",
+        "a:has-text(\"营销\")",
+        "a[href*=\"campaign\"]",
+        "a[href*=\"marketing\"]"
+      ],
+      "exposureLink": [
+        "a:has-text(\"Exposure\")",
+        "a:has-text(\"Impressions\")",
+        "a:has-text(\"Traffic\")",
+        "a:has-text(\"Data\")",
+        "a:has-text(\"Analytics\")",
+        "a:has-text(\"曝光\")",
+        "a:has-text(\"流量\")",
+        "a:has-text(\"数据\")",
+        "a[href*=\"exposure\"]",
+        "a[href*=\"impression\"]",
+        "a[href*=\"traffic\"]",
+        "a[href*=\"data\"]",
+        "a[href*=\"analytics\"]"
+      ]
+    }
+  },
+  "sellerOrders": {
+    "root": [
+      "text=/manage\\s*orders/i",
+      "text=/订单/i",
+      ".order-list",
+      ".order-list-wrap",
+      "table tbody"
+    ],
+    "rows": [
+      "table tbody tr",
+      ".next-table-row",
+      ".order-item",
+      ".order-row"
+    ]
+  },
+  "sellerProducts": {
+    "root": [
+      ".next-table",
+      ".product-list",
+      ".offer-list",
+      ".manage-product",
+      "table tbody"
+    ],
+    "rows": [
+      "table tbody tr",
+      ".next-table-row",
+      ".product-card",
+      ".offer-list-item",
+      ".list-item"
+    ],
+    "filters": {
+      "keywordInput": [
+        "input[placeholder*=\"关键词\"]",
+        "input[placeholder*=\"Keyword\"]",
+        "input[placeholder*=\"keyword\"]",
+        "input[name*=\"keyword\"]",
+        "input[id*=\"keyword\"]",
+        "input.next-input"
+      ],
+      "searchButton": [
+        "button:has-text(\"搜索\")",
+        "button:has-text(\"Search\")",
+        ".next-btn.next-btn-primary:has-text(\"搜索\")",
+        ".next-btn.next-btn-primary:has-text(\"Search\")",
+        "button[type=\"submit\"]"
+      ]
+    },
+    "actions": {
+      "exportButton": [
+        "button:has-text(\"导出\")",
+        "button:has-text(\"Export\")",
+        "a:has-text(\"导出\")",
+        "a:has-text(\"Export\")",
+        "[data-testid=\"export\"]"
+      ]
+    }
+  },
+  "sellerInventory": {
+    "root": [
+      "text=/inventory/i",
+      "text=/stock/i",
+      "text=/库存/i",
+      "table tbody"
+    ],
+    "rows": [
+      "table tbody tr",
+      ".next-table-row",
+      ".inventory-item",
+      ".stock-row"
+    ],
+    "filters": {
+      "keywordInput": [
+        "input[placeholder*=\"关键词\"]",
+        "input[placeholder*=\"Keyword\"]",
+        "input[name*=\"keyword\"]"
+      ],
+      "searchButton": [
+        "button:has-text(\"搜索\")",
+        "button:has-text(\"Search\")",
+        "button[type=\"submit\"]"
+      ]
+    },
+    "edit": {
+      "stockInput": [
+        "input[placeholder*=\"库存\"]",
+        "input[name*=\"stock\"]",
+        "input[name*=\"inventory\"]"
+      ]
+    },
+    "actions": {
+      "saveButton": [
+        "button:has-text(\"保存\")",
+        "button:has-text(\"Save\")",
+        "button[type=\"submit\"]"
+      ]
+    }
+  },
+  "sellerPricing": {
+    "root": [
+      "text=/pricing/i",
+      "text=/price/i",
+      "text=/价格/i",
+      "table tbody"
+    ],
+    "rows": [
+      "table tbody tr",
+      ".next-table-row",
+      ".price-row"
+    ],
+    "filters": {
+      "keywordInput": [
+        "input[placeholder*=\"关键词\"]",
+        "input[placeholder*=\"Keyword\"]",
+        "input[name*=\"keyword\"]"
+      ],
+      "searchButton": [
+        "button:has-text(\"搜索\")",
+        "button:has-text(\"Search\")",
+        "button[type=\"submit\"]"
+      ]
+    },
+    "edit": {
+      "priceInput": [
+        "input[placeholder*=\"价格\"]",
+        "input[name*=\"price\"]"
+      ]
+    },
+    "actions": {
+      "saveButton": [
+        "button:has-text(\"保存\")",
+        "button:has-text(\"Save\")",
+        "button[type=\"submit\"]"
+      ]
+    }
+  },
+  "sellerCampaigns": {
+    "root": [
+      "text=/campaign/i",
+      "text=/marketing/i",
+      "text=/活动/i",
+      "text=/营销/i"
+    ],
+    "rows": [
+      "table tbody tr",
+      ".next-table-row",
+      ".campaign-item"
+    ],
+    "actions": {
+      "applyButton": [
+        "button:has-text(\"报名\")",
+        "button:has-text(\"Apply\")",
+        "button:has-text(\"Join\")"
+      ],
+      "confirmButton": [
+        "button:has-text(\"确认\")",
+        "button:has-text(\"Confirm\")",
+        "button:has-text(\"OK\")"
+      ]
+    }
+  },
+  "sellerPublish": {
+    "root": [
+      "text=/draft/i",
+      "text=/发布/i",
+      "text=/上架/i"
+    ],
+    "rows": [
+      "table tbody tr",
+      ".next-table-row",
+      ".draft-item"
+    ],
+    "actions": {
+      "publishButton": [
+        "button:has-text(\"发布\")",
+        "button:has-text(\"上架\")",
+        "button:has-text(\"Publish\")"
+      ],
+      "confirmButton": [
+        "button:has-text(\"确认\")",
+        "button:has-text(\"Confirm\")",
+        "button:has-text(\"OK\")"
+      ]
+    }
+  },
+  "sellerExposure": {
+    "root": [
+      "text=/exposure/i",
+      "text=/impression/i",
+      "text=/traffic/i",
+      "text=/analytics/i",
+      "text=/曝光/i",
+      "text=/展现/i",
+      "text=/流量/i"
+    ],
+    "cards": [
+      ".metric-card",
+      ".data-card",
+      ".overview-card",
+      ".dashboard-card",
+      "[data-testid*=\"metric\"]"
+    ],
+    "rows": [
+      "table tbody tr",
+      ".next-table-row",
+      ".ant-table-row",
+      ".data-table-row",
+      ".report-row"
+    ]
+  },
+  "common": {
+    "loginIndicators": [
+      "input[type=\"password\"]",
+      "input[name*=\"password\"]",
+      "button:has-text(\"Sign in\")",
+      "button:has-text(\"登录\")",
+      "text=/验证码/i"
+    ],
+    "permissionIndicators": [
+      "text=/no\\s*permission/i",
+      "text=/insufficient/i",
+      "text=/forbidden/i",
+      "text=/403/i",
+      "text=/无权限/",
+      "text=/没有权限/",
+      "text=/权限不足/"
+    ]
+  }
+}
+

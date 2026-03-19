@@ -1,0 +1,64 @@
+{
+  "id": "alibaba_seller_export_v1",
+  "name": "Alibaba 卖家后台：商品列表筛选 -> 导出（默认阻断）",
+  "platform": "alibaba_seller_backend",
+  "startUrl": "https://i.alibaba.com/index.htm?spm=a2700.product_home_fy25.home_header.116.1ba66e587FH3kO",
+  "selectorsRef": "./selectors.json",
+  "params": {
+    "productKeyword": "",
+    "displayStatus": "all"
+  },
+  "steps": [
+    {
+      "id": "open_seller_home",
+      "type": "goto",
+      "urlFrom": "startUrl",
+      "waitUntil": "domcontentloaded"
+    },
+    {
+      "id": "wait_home_ready",
+      "type": "waitVisible",
+      "selectorKey": "sellerHome.root",
+      "timeoutMs": 45000
+    },
+    {
+      "id": "open_product_list",
+      "type": "goto",
+      "url": "https://hz-productposting.alibaba.com/product/manage_products.htm#/product/online/1-10/ydtState=&groupId=&boutiqueTag=&productKeyword=&ownerMemberId=&gmtModifiedFrom=&gmtModifiedTo=&bkGmtModified=&gmtCreatedFrom=&gmtCreatedTo=&bkGmtCreate=&categoryId=&displayStatus=all&isToAddSpecific=&redModel=&ydtSearchKey=&isWindowProduct=false&isGoods=false&isPrivate=false&isVideo=false&isSpecific=false&gmtModified=desc&subject=&size=10&productId=&noFreightCost=&tradeType=&detailType=&powerScoreLayer=&isManualEdit=&isCountry=&isOriginal=&dropShipping=&qualityScore=&hasRadarRiskTask=&notBusinessCategoryProduct=false&isSemiManaged=false&productSource=&riskCountry=&overseaStockType=&gpsrFilter=&deliveryProduct=&lightCustom=&semiManagedType=&hasTariffs=&designAndSampleFilter=&samplingType=&uiAdvanceSearch=false",
+      "waitUntil": "domcontentloaded"
+    },
+    {
+      "id": "wait_page_ready",
+      "type": "waitVisible",
+      "selectorKey": "sellerProducts.root",
+      "timeoutMs": 45000
+    },
+    {
+      "id": "apply_keyword_filter",
+      "type": "maybeFill",
+      "selectorKey": "sellerProducts.filters.keywordInput",
+      "valueFromParam": "productKeyword",
+      "skipIfEmpty": true
+    },
+    {
+      "id": "submit_filter",
+      "type": "maybeClick",
+      "selectorKey": "sellerProducts.filters.searchButton",
+      "skipIfParamEmpty": "productKeyword"
+    },
+    {
+      "id": "wait_results",
+      "type": "waitAny",
+      "selectorKey": "sellerProducts.rows",
+      "timeoutMs": 45000
+    },
+    {
+      "id": "export",
+      "type": "highRiskClick",
+      "selectorKey": "sellerProducts.actions.exportButton",
+      "blockedByDefault": true,
+      "allowEnv": "ALLOW_EXPORT"
+    }
+  ]
+}
+

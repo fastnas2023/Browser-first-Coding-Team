@@ -1,0 +1,9 @@
+{
+  "alibaba_seller_export_v1": "./workflows/alibaba_seller_export.workflow.json",
+  "alibaba_seller_orders_v1": "./workflows/alibaba_seller_orders.workflow.json",
+  "alibaba_seller_inventory_v1": "./workflows/alibaba_seller_inventory.workflow.json",
+  "alibaba_seller_pricing_v1": "./workflows/alibaba_seller_pricing.workflow.json",
+  "alibaba_seller_campaigns_v1": "./workflows/alibaba_seller_campaigns.workflow.json",
+  "alibaba_seller_publish_v1": "./workflows/alibaba_seller_publish.workflow.json",
+  "alibaba_seller_exposure_v1": "./workflows/alibaba_seller_exposure.workflow.json"
+}

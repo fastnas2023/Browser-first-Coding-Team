@@ -1,0 +1,53 @@
+{
+  "id": "alibaba_seller_campaigns_v1",
+  "name": "Alibaba 卖家后台：活动列表读取 -> 报名（默认阻断）",
+  "platform": "alibaba_seller_backend",
+  "startUrl": "https://i.alibaba.com/index.htm?spm=a2700.product_home_fy25.home_header.116.1ba66e587FH3kO",
+  "selectorsRef": "./selectors.json",
+  "params": {},
+  "steps": [
+    {
+      "id": "open_seller_home",
+      "type": "goto",
+      "urlFrom": "startUrl",
+      "waitUntil": "domcontentloaded"
+    },
+    {
+      "id": "wait_home_ready",
+      "type": "waitVisible",
+      "selectorKey": "sellerHome.root",
+      "timeoutMs": 45000
+    },
+    {
+      "id": "open_campaigns",
+      "type": "maybeClick",
+      "selectorKey": "sellerHome.nav.campaignsLink"
+    },
+    {
+      "id": "wait_campaigns_ready",
+      "type": "waitVisible",
+      "selectorKey": "sellerCampaigns.root",
+      "timeoutMs": 45000
+    },
+    {
+      "id": "dump_campaigns",
+      "type": "dumpTexts",
+      "selectorKey": "sellerCampaigns.rows",
+      "outputFile": "campaigns.rows.json"
+    },
+    {
+      "id": "apply_campaign",
+      "type": "highRiskClick",
+      "selectorKey": "sellerCampaigns.actions.applyButton",
+      "blockedByDefault": true,
+      "allowEnv": "ALLOW_CAMPAIGN_APPLY"
+    },
+    {
+      "id": "confirm_campaign",
+      "type": "highRiskClick",
+      "selectorKey": "sellerCampaigns.actions.confirmButton",
+      "blockedByDefault": true,
+      "allowEnv": "ALLOW_CAMPAIGN_APPLY"
+    }
+  ]
+}

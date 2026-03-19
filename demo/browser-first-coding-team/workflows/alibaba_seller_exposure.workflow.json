@@ -1,0 +1,47 @@
+{
+  "id": "alibaba_seller_exposure_v1",
+  "name": "Alibaba 卖家后台：曝光数据读取（只读）",
+  "platform": "alibaba_seller_backend",
+  "startUrl": "https://i.alibaba.com/index.htm?spm=a2700.product_home_fy25.home_header.116.1ba66e587FH3kO",
+  "selectorsRef": "./selectors.json",
+  "params": {
+    "dateRange": ""
+  },
+  "steps": [
+    {
+      "id": "open_seller_home",
+      "type": "goto",
+      "urlFrom": "startUrl",
+      "waitUntil": "domcontentloaded"
+    },
+    {
+      "id": "wait_home_ready",
+      "type": "waitVisible",
+      "selectorKey": "sellerHome.root",
+      "timeoutMs": 45000
+    },
+    {
+      "id": "open_exposure",
+      "type": "maybeClick",
+      "selectorKey": "sellerHome.nav.exposureLink"
+    },
+    {
+      "id": "wait_exposure_ready",
+      "type": "waitVisible",
+      "selectorKey": "sellerExposure.root",
+      "timeoutMs": 45000
+    },
+    {
+      "id": "dump_exposure_cards",
+      "type": "dumpTexts",
+      "selectorKey": "sellerExposure.cards",
+      "outputFile": "exposure.cards.json"
+    },
+    {
+      "id": "dump_exposure_rows",
+      "type": "dumpTexts",
+      "selectorKey": "sellerExposure.rows",
+      "outputFile": "exposure.rows.json"
+    }
+  ]
+}

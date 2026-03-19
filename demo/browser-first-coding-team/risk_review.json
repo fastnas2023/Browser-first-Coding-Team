@@ -1,0 +1,78 @@
+{
+  "demo": "browser-first-coding-team",
+  "workflowId": "alibaba_seller_export_v1",
+  "riskPosture": "low",
+  "defaults": {
+    "readOnlyNetwork": true,
+    "blockNonGetRequests": true,
+    "highRiskActionsBlocked": true
+  },
+  "blockedActions": [
+    {
+      "action": "click_export",
+      "reason": "可能触发数据导出/下载，存在合规与误操作风险",
+      "unblockBy": {
+        "env": "ALLOW_EXPORT",
+        "value": "true"
+      }
+    },
+    {
+      "action": "update_stock",
+      "reason": "会修改库存，影响履约与可售库存，存在误操作风险",
+      "unblockBy": {
+        "env": "ALLOW_STOCK_UPDATE",
+        "value": "true"
+      }
+    },
+    {
+      "action": "update_price",
+      "reason": "会修改价格，影响成交与财务，存在误操作风险",
+      "unblockBy": {
+        "env": "ALLOW_PRICE_UPDATE",
+        "value": "true"
+      }
+    },
+    {
+      "action": "apply_campaign",
+      "reason": "会报名营销活动，可能触发规则/费用/不可逆流程，存在误操作风险",
+      "unblockBy": {
+        "env": "ALLOW_CAMPAIGN_APPLY",
+        "value": "true"
+      }
+    },
+    {
+      "action": "publish_product",
+      "reason": "会发布/上架商品，可能触发风控与合规风险，存在误操作风险",
+      "unblockBy": {
+        "env": "ALLOW_PUBLISH",
+        "value": "true"
+      }
+    }
+  ],
+  "dataHandling": {
+    "storageState": {
+      "path": "storageState/auth.json",
+      "notes": [
+        "仅保存浏览器登录态（cookies/localStorage），不得提交到仓库",
+        "如含敏感信息，需按公司策略加密或放入安全存储"
+      ]
+    },
+    "artifacts": {
+      "paths": [
+        "demo/browser-first-coding-team/artifacts/screenshots/",
+        "demo/browser-first-coding-team/artifacts/traces/",
+        "demo/browser-first-coding-team/artifacts/outputs/"
+      ],
+      "notes": [
+        "截图/trace 可能包含页面数据，分享前需脱敏",
+        "默认只用于本地调试"
+      ]
+    }
+  },
+  "operationalConstraints": [
+    "不做平台全自动探索，仅执行固定 workflow",
+    "不自动提交表单/不做写操作请求（除非显式放开）",
+    "遇到登录态缺失/跳登录页立即失败并截图"
+  ]
+}
+

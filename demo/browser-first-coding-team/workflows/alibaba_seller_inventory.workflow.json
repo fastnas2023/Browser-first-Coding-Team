@@ -1,0 +1,76 @@
+{
+  "id": "alibaba_seller_inventory_v1",
+  "name": "Alibaba 卖家后台：库存列表读取 -> 库存调整（默认阻断）",
+  "platform": "alibaba_seller_backend",
+  "startUrl": "https://i.alibaba.com/index.htm?spm=a2700.product_home_fy25.home_header.116.1ba66e587FH3kO",
+  "selectorsRef": "./selectors.json",
+  "params": {
+    "productKeyword": "",
+    "stockValue": ""
+  },
+  "steps": [
+    {
+      "id": "open_seller_home",
+      "type": "goto",
+      "urlFrom": "startUrl",
+      "waitUntil": "domcontentloaded"
+    },
+    {
+      "id": "wait_home_ready",
+      "type": "waitVisible",
+      "selectorKey": "sellerHome.root",
+      "timeoutMs": 45000
+    },
+    {
+      "id": "open_inventory",
+      "type": "maybeClick",
+      "selectorKey": "sellerHome.nav.inventoryLink"
+    },
+    {
+      "id": "wait_inventory_ready",
+      "type": "waitVisible",
+      "selectorKey": "sellerInventory.root",
+      "timeoutMs": 45000
+    },
+    {
+      "id": "apply_keyword_filter",
+      "type": "maybeFill",
+      "selectorKey": "sellerInventory.filters.keywordInput",
+      "valueFromParam": "productKeyword",
+      "skipIfEmpty": true
+    },
+    {
+      "id": "submit_filter",
+      "type": "maybeClick",
+      "selectorKey": "sellerInventory.filters.searchButton",
+      "skipIfParamEmpty": "productKeyword"
+    },
+    {
+      "id": "wait_rows",
+      "type": "waitAny",
+      "selectorKey": "sellerInventory.rows",
+      "timeoutMs": 45000
+    },
+    {
+      "id": "dump_inventory",
+      "type": "dumpTexts",
+      "selectorKey": "sellerInventory.rows",
+      "outputFile": "inventory.rows.json"
+    },
+    {
+      "id": "set_stock_value",
+      "type": "highRiskFill",
+      "selectorKey": "sellerInventory.edit.stockInput",
+      "valueFromParam": "stockValue",
+      "blockedByDefault": true,
+      "allowEnv": "ALLOW_STOCK_UPDATE"
+    },
+    {
+      "id": "save_stock",
+      "type": "highRiskClick",
+      "selectorKey": "sellerInventory.actions.saveButton",
+      "blockedByDefault": true,
+      "allowEnv": "ALLOW_STOCK_UPDATE"
+    }
+  ]
+}

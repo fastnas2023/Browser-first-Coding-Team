@@ -1,0 +1,32 @@
+{
+  "name": "browser-first-coding-team",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "playwright": "^1.52.0",
+    "tsx": "^4.21.0"
+  },
+  "scripts": {
+    "smoke:minimax": "tsx scripts/llm_smoke_openai_compatible.ts --provider minimax",
+    "demo:diagnose": "tsx scripts/llm_smoke_openai_compatible.ts --provider minimax --diagnoseAlibaba true",
+    "demo:planfix": "tsx scripts/llm_smoke_openai_compatible.ts --provider minimax --planFix true --workflowId alibaba_seller_orders_v1",
+    "demo:login": "tsx demo/browser-first-coding-team/login_once.ts",
+    "demo:run": "tsx demo/browser-first-coding-team/automation_script.ts --workflow alibaba_seller_export_v1 --keyword demo",
+    "demo:orders": "tsx demo/browser-first-coding-team/automation_script.ts --workflow alibaba_seller_orders_v1",
+    "demo:inventory": "tsx demo/browser-first-coding-team/automation_script.ts --workflow alibaba_seller_inventory_v1",
+    "demo:pricing": "tsx demo/browser-first-coding-team/automation_script.ts --workflow alibaba_seller_pricing_v1",
+    "demo:campaigns": "tsx demo/browser-first-coding-team/automation_script.ts --workflow alibaba_seller_campaigns_v1",
+    "demo:publish": "tsx demo/browser-first-coding-team/automation_script.ts --workflow alibaba_seller_publish_v1",
+    "demo:exposure": "tsx demo/browser-first-coding-team/automation_script.ts --workflow alibaba_seller_exposure_v1",
+    "demo:autopilot": "tsx scripts/demo_autopilot.ts --workflow alibaba_seller_orders_v1 --maxIters 3",
+    "demo:director": "tsx scripts/demo_director.ts --workflow alibaba_seller_exposure_v1 --port 8787 --headless false",
+    "demo:console": "tsx scripts/console.ts --port 8788",
+    "demo:observe": "tsx scripts/research_observe.ts --startUrl https://i.alibaba.com/index.htm",
+    "demo:generate": "tsx scripts/research_generate.ts",
+    "demo:qn:titles": "tsx scripts/qn_taobao_titles_llm.ts --provider minimax",
+    "demo:live": "tsx scripts/live_agent.ts",
+    "ops:plan": "tsx scripts/ops_plan.ts --workflowId alibaba_seller_exposure_v1",
+    "ops:apply": "tsx scripts/ops_apply.ts"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "spec_exposure_v1",
+  "workflowId": "alibaba_seller_exposure_v1",
+  "goal": "read_exposure_data",
+  "risk": "read_only",
+  "allowlist": {
+    "patchFiles": [
+      "demo/browser-first-coding-team/selectors.json",
+      "demo/browser-first-coding-team/workflows/alibaba_seller_exposure.workflow.json"
+    ]
+  },
+  "navigation": {
+    "entry": "sellerHome.root",
+    "to": "sellerHome.nav.exposureLink",
+    "ready": "sellerExposure.root"
+  },
+  "extract": {
+    "cards": "sellerExposure.cards",
+    "rows": "sellerExposure.rows",
+    "structuredOutput": "exposure.structured.json",
+    "schemaVersion": 1,
+    "schema": [
+      {
+        "key": "impressions",
+        "aliases": ["impressions", "exposure", "exposures", "展示", "展现", "曝光", "曝光量", "展示量", "展现量"]
+      },
+      {
+        "key": "clicks",
+        "aliases": ["clicks", "click", "点击", "点击量"]
+      },
+      {
+        "key": "visitors",
+        "aliases": ["visitors", "visitor", "uv", "访客", "访客数", "独立访客", "访问人数"]
+      },
+      {
+        "key": "views",
+        "aliases": ["views", "pv", "pageviews", "浏览", "浏览量", "访问", "访问量"]
+      },
+      {
+        "key": "orders",
+        "aliases": ["orders", "order", "订单", "订单数"]
+      },
+      {
+        "key": "inquiries",
+        "aliases": ["inquiries", "inquiry", "rfq", "询盘", "询盘数", "询价", "询价数"]
+      }
+    ],
+    "derived": [
+      { "key": "ctr", "formula": "clicks/impressions" },
+      { "key": "click_rate", "formula": "clicks/impressions" }
+    ]
+  },
+  "planning": {
+    "planOutput": "ops.plan.json",
+    "thresholds": {
+      "minImpressions": 1000,
+      "ctrLow": 0.01
+    },
+    "recommendations": {
+      "ctrLow": [
+        "优先考虑报名活动或优化价格/主图/标题以提升点击率",
+        "如账号无商品权限，可先仅做数据看板与人工运营"
+      ]
+    }
+  },
+  "notes": [
+    "account may lack product permissions; only exposure page is expected to work",
+    "do not attempt write operations"
+  ]
+}

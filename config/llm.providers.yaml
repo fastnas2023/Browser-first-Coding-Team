@@ -1,0 +1,44 @@
+trae_provider: ${TRAE_PROVIDER:-openai}
+
+defaults:
+  timeout_ms: ${LLM_REQUEST_TIMEOUT_MS:-60000}
+
+providers:
+  openai:
+    type: openai
+    base_url: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+    api_key: ${OPENAI_API_KEY}
+    model: ${OPENAI_DEFAULT_MODEL:-gpt-4.1-mini}
+    temperature: 0.2
+
+  anthropic:
+    type: anthropic
+    api_key: ${ANTHROPIC_API_KEY}
+    model: ${ANTHROPIC_DEFAULT_MODEL:-claude-3-7-sonnet-latest}
+    temperature: 0.2
+
+  dashscope:
+    type: dashscope
+    api_key: ${DASHSCOPE_API_KEY}
+    model: ${DASHSCOPE_DEFAULT_MODEL:-qwen-max}
+    temperature: 0.2
+
+  deepseek:
+    type: openai_compatible
+    base_url: ${DEEPSEEK_BASE_URL:-https://api.deepseek.com/v1}
+    api_key: ${DEEPSEEK_API_KEY}
+    model: ${DEEPSEEK_DEFAULT_MODEL:-deepseek-chat}
+    temperature: 0.2
+
+  minimax:
+    type: openai_compatible
+    base_url: ${MINIMAX_BASE_URL:-https://api.minimaxi.com/v1}
+    api_key: ${MINIMAX_API_KEY}
+    model: ${MINIMAX_DEFAULT_MODEL:-MiniMax-M2.5}
+    temperature: 0.2
+
+  ollama:
+    type: ollama
+    base_url: ${OLLAMA_BASE_URL:-http://127.0.0.1:11434}
+    model: ${OLLAMA_DEFAULT_MODEL:-qwen2.5:7b-instruct}
+    temperature: 0.2

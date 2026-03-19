@@ -1,0 +1,6 @@
+.env
+node_modules/
+config/llm.providers.local.yaml
+demo/browser-first-coding-team/storageState/
+demo/browser-first-coding-team/artifacts/
+

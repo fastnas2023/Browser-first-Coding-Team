@@ -1,0 +1,76 @@
+{
+  "id": "alibaba_seller_pricing_v1",
+  "name": "Alibaba 卖家后台：价格列表读取 -> 改价（默认阻断）",
+  "platform": "alibaba_seller_backend",
+  "startUrl": "https://i.alibaba.com/index.htm?spm=a2700.product_home_fy25.home_header.116.1ba66e587FH3kO",
+  "selectorsRef": "./selectors.json",
+  "params": {
+    "productKeyword": "",
+    "priceValue": ""
+  },
+  "steps": [
+    {
+      "id": "open_seller_home",
+      "type": "goto",
+      "urlFrom": "startUrl",
+      "waitUntil": "domcontentloaded"
+    },
+    {
+      "id": "wait_home_ready",
+      "type": "waitVisible",
+      "selectorKey": "sellerHome.root",
+      "timeoutMs": 45000
+    },
+    {
+      "id": "open_pricing",
+      "type": "maybeClick",
+      "selectorKey": "sellerHome.nav.pricingLink"
+    },
+    {
+      "id": "wait_pricing_ready",
+      "type": "waitVisible",
+      "selectorKey": "sellerPricing.root",
+      "timeoutMs": 45000
+    },
+    {
+      "id": "apply_keyword_filter",
+      "type": "maybeFill",
+      "selectorKey": "sellerPricing.filters.keywordInput",
+      "valueFromParam": "productKeyword",
+      "skipIfEmpty": true
+    },
+    {
+      "id": "submit_filter",
+      "type": "maybeClick",
+      "selectorKey": "sellerPricing.filters.searchButton",
+      "skipIfParamEmpty": "productKeyword"
+    },
+    {
+      "id": "wait_rows",
+      "type": "waitAny",
+      "selectorKey": "sellerPricing.rows",
+      "timeoutMs": 45000
+    },
+    {
+      "id": "dump_pricing",
+      "type": "dumpTexts",
+      "selectorKey": "sellerPricing.rows",
+      "outputFile": "pricing.rows.json"
+    },
+    {
+      "id": "set_price_value",
+      "type": "highRiskFill",
+      "selectorKey": "sellerPricing.edit.priceInput",
+      "valueFromParam": "priceValue",
+      "blockedByDefault": true,
+      "allowEnv": "ALLOW_PRICE_UPDATE"
+    },
+    {
+      "id": "save_price",
+      "type": "highRiskClick",
+      "selectorKey": "sellerPricing.actions.saveButton",
+      "blockedByDefault": true,
+      "allowEnv": "ALLOW_PRICE_UPDATE"
+    }
+  ]
+}
